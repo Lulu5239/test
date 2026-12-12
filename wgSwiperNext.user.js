@@ -1051,7 +1051,7 @@
         button.innerText = !+data.id ? "Take" : button.dataset.battlemode ? (data.card.element==="???" ? "Auto-battle" : settings.crushManualBattles ? "Crush" : "Battle") : "Disenchant"
         updateMainButton()
       }
-      if(!expectedShownEncounter){
+      if(data && !expectedShownEncounter){
         expectedShownEncounter = {
           element: encounter, data
         }
