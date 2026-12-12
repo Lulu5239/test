@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Waifugame swiper next
 // @namespace    http://tampermonkey.net/
-// @version      2026-11-21
+// @version      2026-12-12
 // @description  Move your cards to boxes from the swiper page, and various other sometimes helpful options.
 // @author       Lulu5239
 // @match        https://waifugame.com/*
@@ -948,7 +948,7 @@
     let flirtAnyways; let expectedShownEncounter
     let originalPostServer = postServer
     postServer = (...args)=>{
-      let card = $('.tinder--card[data-encounterid="' + args[0] + '"]').data("data")
+      let card = args[0].data("data")
       let action = getSelected()
       if(selectedOnce!==null){
         document.querySelector(`.swiperNextButton[data-nextaction="${selected}"]`).style.border = "solid 3px #"+colors.selected
