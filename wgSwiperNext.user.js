@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Waifugame swiper next
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-12
+// @version      2026-12-13
 // @description  Move your cards to boxes from the swiper page, and various other sometimes helpful options.
 // @author       Lulu5239
 // @match        https://waifugame.com/*
@@ -958,7 +958,7 @@
         cardActions[card.card.id] = action
         delayChange("cardActions."+card.card.id, action, cardActions)
       }
-      let nextCard = document.querySelector(".tinder--cards :nth-child(1 of div.tinder--card:not(.removed))")
+      let nextCard = document.querySelector(".tinder--cards :nth-child(2 of div.tinder--card:not(.removed))")
       let nextCardData = nextCard && $(nextCard).data("data")
       let nextAction = nextCardData?.card?.id===card.card?.id ? action : nextCardData?.card && (settings.wishedCardDestination && (wishedCards.includes(""+nextCardData.card.id) || nextCardData.flag === 1 && channel_info[nextCardData.channel_id] === "Just4U") ? settings.wishedCardDestination : +cardActions[""+nextCardData.card?.id]!==selected && +cardActions[""+nextCardData.card?.id])
       if(!nextCard){
