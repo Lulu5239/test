@@ -567,13 +567,18 @@
     }
 
     let poll = document.querySelector(`section#frontpage-poll`)
-    if(poll){
+    if(poll && checklistSettings.absorbPoll){
       let unread = !poll.querySelector("button > .fa-check")
       poll.parentElement.remove()
       document.querySelector(`.checklist-card > [data-page="poll"]`).append(poll)
       let button = document.querySelector(`.checklist-card > .flex-tabs > [data-page="poll"]`)
       button.style.display = null
       if(unread){button.innerText = "New poll!"}
+
+      poll.classList.remove("card-style")
+      poll.classList.remove("rounded-m")
+      poll.classList.remove("mb-3")
+      poll.classList.add("mb-0")
     }
   }
 
