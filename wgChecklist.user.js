@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Waifugame checklist
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-17
+// @version      2026-12-20
 // @description  The user-script about navigation.
 // @author       Lulu5239
 // @match        https://waifugame.com/*
@@ -568,7 +568,7 @@
 
     let poll = document.querySelector(`section#frontpage-poll`)
     if(poll && checklistSettings.absorbPoll){
-      let unread = !poll.querySelector("button > .fa-check")
+      let unread = !poll.querySelector("button > .fa-check") && poll.querySelector("form.poll-choices")
       poll.parentElement.remove()
       document.querySelector(`.checklist-card > [data-page="poll"]`).append(poll)
       let button = document.querySelector(`.checklist-card > .flex-tabs > [data-page="poll"]`)
