@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Waifugame swiper next
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-19
+// @version      2026-12-21
 // @description  Move your cards to boxes from the swiper page, and various other sometimes helpful options.
 // @author       Lulu5239
 // @match        https://waifugame.com/*
@@ -1073,6 +1073,7 @@
       if(i>=0){
         document.querySelector(`#swiperNextButtons [data-nextaction="${action==="nothing" ? "nothing" : i}"]`).click()
       return}
+      $('#swiperMenu').data('encounter', $('.tinder--card:not(.removed)').first())
       if(action==="main"){
         document.querySelector("#love").click()
       }else if(action==="crush"){
@@ -1409,7 +1410,7 @@
           ${settingKeybind("flirt", "Flirt")}<br>
           ${settingKeybind("charm", "Charm")}<br>
           ${settingKeybind("deb", "Debonaire charm")}<br>
-          ${settingCheckbox("confirmKeybindDeb", "Show confirmation menu when Deb charming using keybind")}<br>
+          ${settings.confirmKeybindDeb ? settingCheckbox("confirmKeybindDeb", "Show confirmation menu when Deb charming using keybind") + "<br>" : ""}
           ${settingKeybind("battle", "Battle")}<br>
           ${settingKeybind("cardInfos", "Open card details")}<br>
           ${settingKeybind("openMenu", "Open actions menu")}<br>
