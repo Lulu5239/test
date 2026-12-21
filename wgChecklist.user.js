@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Waifugame checklist
 // @namespace    http://tampermonkey.net/
-// @version      2026-10-26
+// @version      2026-12-20
 // @description  The user-script about navigation.
 // @author       Lulu5239
 // @match        https://waifugame.com/*
@@ -248,6 +248,7 @@
       <a href="javascript:void 0" data-page="quests">Limited quests</a>
       <a href="javascript:void 0" data-page="checklist">Checklist</a>
       <a href="javascript:void 0" data-page="settings" style="display: none">Settings</a>
+      <a href="javascript:void 0" data-page="poll" style="display: none">Poll</a>
     </div>
     <style>
       .checklist-card div[data-page], .checklist-card div[data-page="settings"] div[data-settings] {
@@ -338,6 +339,7 @@
           <option value="missions">Waifuville missions</option>
           <option value="raffles">Raffles</option>
         </select>
+        <br><label><input type="checkbox" data-setting="absorbPoll"> Absorb poll</label>
       </div>
       <div data-settings="Waifuville">
         Consider <input type="number" min="0" max="4" data-setting="WaifuvilleMissionsGoal" value="4" /> enough missions
@@ -362,7 +364,8 @@
       <div data-settings="raffles">
         Time after which you should go back on the raffles page: <input type="number" data-setting="rafflesViewCooldown" min="1" max="24" value="23" /> hours
       </div>
-    </div>`)
+    </div>
+    <div data-page="poll"></div>`)
     // Choose when to directly show checklist
     for(let button of card.children[0].children){
       button.addEventListener("click", ()=>{
@@ -537,6 +540,8 @@
 
       if(ev.target.tagName==="SELECT" && ev.target.getAttribute("multiple")){
         checklistSettings[ev.target.dataset.setting] = [...ev.target.options].filter(o=>o.selected).map(o=>o.value)
+      }else if(ev.target.type==="checkbox"){
+        checklistSettings[ev.target.dataset.setting] = !!ev.target.checked
       }else{
         checklistSettings[ev.target.dataset.setting] = ev.target.type==="number" ? +ev.target.value : ev.target.value
       }
@@ -554,9 +559,26 @@
           let o = [...e.options].find(o=>o.value === option)
           if(o){o.selected = true}
         }
+      }else if(e.type==="checkbox"){
+        e.checked = !!value
       }else{
         e.value = value
       }
+    }
+
+    let poll = document.querySelector(`section#frontpage-poll`)
+    if(poll && checklistSettings.absorbPoll){
+      let unread = !poll.querySelector("button > .fa-check") && poll.querySelector("form.poll-choices")
+      poll.parentElement.remove()
+      document.querySelector(`.checklist-card > [data-page="poll"]`).append(poll)
+      let button = document.querySelector(`.checklist-card > .flex-tabs > [data-page="poll"]`)
+      button.style.display = null
+      if(unread){button.innerText = "New poll!"}
+
+      poll.classList.remove("card-style")
+      poll.classList.remove("rounded-m")
+      poll.classList.remove("mb-3")
+      poll.classList.add("mb-0")
     }
   }
 

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Waifugame swiper next
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-13
+// @version      2026-12-19
 // @description  Move your cards to boxes from the swiper page, and various other sometimes helpful options.
 // @author       Lulu5239
 // @match        https://waifugame.com/*
@@ -1313,8 +1313,9 @@
       }, true)
     })
 
-    if(settings.cardsListFixedSize){
+    cardsListFixedSize:if(settings.cardsListFixedSize){
       let list = document.querySelector("#searchResults")
+      if(!list){break cardsListFixedSize}
       list.style.height = settings.cardsListFixedSize+"px"
       list.style.overflowY = "scroll"
     }
@@ -1380,7 +1381,7 @@
             {value: "", name: "all"},
             ...[0, 1, 2, 5, 11, 21, 25].map(option=>({value: ""+option, name: ""+option}))
           ])} useless gym messages<br>
-          ${settingCheckbox("cardCreatorPageInput", "Add box to choose images page on card creator page")}<br>
+          ${settingCheckbox("cardCreatorPageInput", "Add box to choose images offset on card creator page")}<br>
           ${settingCheckbox("alwaysTraderBuyAgain", "Always show buttons to buy again items from trader")} <i>(else they are only shown 5 minutes before restock)</i><br>
           Override the delay for the level up dialog to appear to ${settingSelect("levelUpDialogDelay", [
             {value: "", name: "none"},
@@ -2057,17 +2058,23 @@
   }
 
   if(path==="/cards/new" && settings.cardCreatorPageInput){
-    document.querySelector("#searchForm").insertAdjacentHTML("beforebegin", `<center>Page: <input type="number" id="pageBox" /></center>`)
+    document.querySelector("#searchForm").insertAdjacentHTML("beforebegin", `<center>Offset: <input type="number" id="pageBox" /></center>`)
     let box = document.querySelector("#pageBox")
+    let loadingOffset
     box.addEventListener("change", ev=>{
-      page = +ev.target.value
-      nextOffset = (page+1) * searchPageSize
+      nextOffset = +ev.target.value
+      loadingOffset = null
     })
 
     let originalSearch = search
     search = (...a)=>{
-      let r = originalSearch(...a)
-      box.value = page
+      loadingOffset = a[0]
+      return originalSearch(...a)
+    }
+    let originalRenderSearchResults = renderSearchResults
+    renderSearchResults = (...a)=>{
+      let r = originalRenderSearchResults(...a)
+      if(loadingOffset){box.value = loadingOffset}
       return r
     }
   }
