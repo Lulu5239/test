@@ -1410,7 +1410,7 @@
           ${settingKeybind("flirt", "Flirt")}<br>
           ${settingKeybind("charm", "Charm")}<br>
           ${settingKeybind("deb", "Debonaire charm")}<br>
-          ${settingCheckbox("confirmKeybindDeb", "Show confirmation menu when Deb charming using keybind")}<br>
+          ${settings.confirmKeybindDeb ? settingCheckbox("confirmKeybindDeb", "Show confirmation menu when Deb charming using keybind") + "<br>" : ""}
           ${settingKeybind("battle", "Battle")}<br>
           ${settingKeybind("cardInfos", "Open card details")}<br>
           ${settingKeybind("openMenu", "Open actions menu")}<br>
