@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Waifugame checklist
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-20
+// @version      2026-12-27
 // @description  The user-script about navigation.
 // @author       Lulu5239
 // @match        https://waifugame.com/*
@@ -394,7 +394,7 @@
 
     let cooldowns = GM_getValue("cooldowns", [])
     let actions = []
-    let ignore = checklistSettings.checklistIgnore
+    let ignore = checklistSettings.checklistIgnore || []
     if(!ignore.includes("trader")){
       actions.push({
         name: "Visit trader",
