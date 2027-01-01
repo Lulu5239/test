@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Waifugame checklist
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-27
+// @version      2027-01-01
 // @description  The user-script about navigation.
 // @author       Lulu5239
 // @match        https://waifugame.com/*
@@ -63,7 +63,7 @@
     day[0] = day[0].split("/"); day[1] = day[1].split(":")
     let nextDay = ((+day[1][0]+18) %24)*3600000 + +day[1][1]*60000 + +day[1][2]*1000 + tnow%1000
     nextDay = tnow + (24*3600000-nextDay)
-    day = +day[0][0] + +day[0][1]*50 + +day[0][2]*400 + (+day[1][0] >= 6 ? 1 : 0)
+    day = +day[0][0] + +day[0][1]*50 + +day[0][2]*600 + (+day[1][0] >= 6 ? 1 : 0)
     if((daily.day||0) < day){
       GM_setValue("daily", daily = { day, nextDay })
     }
